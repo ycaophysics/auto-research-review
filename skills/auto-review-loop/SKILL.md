@@ -297,14 +297,14 @@ Suggested fixes:
 3. [fix 3]
 
 Options:
-- Reply "go" or "continue" → implement all suggested fixes
+- Reply "go" or "continue" → check each suggestion and implement supported fixes
 - Reply with custom instructions → implement your modifications instead
 - Reply "skip 2" → skip fix #2, implement the rest
 - Reply "stop" → end the loop, document current state
 ```
 
 Wait for the user's response. Parse their input:
-- **Approval** ("go", "continue", "ok", "proceed"): proceed to Phase C with all suggested fixes
+- **Approval** ("go", "continue", "ok", "proceed"): evaluate all suggestions in Phase C
 - **Custom instructions** (any other text): treat as additional/replacement guidance for Phase C. Merge with reviewer suggestions where appropriate
 - **Skip specific fixes** ("skip 1,3"): remove those fixes from the action list
 - **Stop** ("stop", "enough", "done"): terminate the loop, jump to Termination
@@ -318,6 +318,8 @@ After parsing the score, check if `~/.claude/feishu.json` exists and mode is not
 
 #### Phase C: Implement Fixes (if not stopping)
 
+Check each proposed fix against the paper, code or recorded results first. Correct confirmed errors. If the evidence contradicts the review, record why in the review log. When an experiment is blocked, complete independent checks and report the missing evidence. Ask before substituting a different experiment.
+
 For each action item (highest priority first):
 
 1. **Code changes**: Write/modify experiment scripts, model code, analysis scripts
@@ -329,7 +331,7 @@ Prioritization rules:
 - Skip fixes requiring excessive compute (flag for manual follow-up)
 - Skip fixes requiring external data/models not available
 - Prefer reframing/analysis over new experiments when both address the concern
-- Always implement metric additions (cheap, high impact)
+- Add a metric when it tests the disputed claim and the available data support it
 
 #### Phase D: Wait for Results
 

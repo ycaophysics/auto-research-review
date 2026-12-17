@@ -145,6 +145,8 @@ Then extract structured fields:
 
 #### Phase C: Implement Fixes (if not stopping)
 
+Check each proposed fix against the paper, code or recorded results first. Correct confirmed errors. If the evidence contradicts the review, record why in the review log. When an experiment is blocked, complete independent checks and report the missing evidence. Ask before substituting a different experiment.
+
 For each action item (highest priority first):
 
 1. **Code changes**: Write/modify experiment scripts, model code, analysis scripts
@@ -156,7 +158,7 @@ Prioritization rules:
 - Skip fixes requiring excessive compute (flag for manual follow-up)
 - Skip fixes requiring external data/models not available
 - Prefer reframing/analysis over new experiments when both address the concern
-- Always implement metric additions (cheap, high impact)
+- Add a metric when it tests the disputed claim and the available data support it
 
 #### Phase D: Wait for Results
 

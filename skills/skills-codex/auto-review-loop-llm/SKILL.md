@@ -155,6 +155,8 @@ curl -s "${LLM_BASE_URL}/chat/completions" \
 
 #### Phase C: Implement Fixes
 
+Check each proposed fix against the paper, code or recorded results first. Correct confirmed errors. If the evidence contradicts the review, record why in the review log. When an experiment is blocked, complete independent checks and report the missing evidence. Ask before substituting a different experiment.
+
 Priority: metric additions > reframing > new experiments
 
 #### Phase D: Wait for Results
